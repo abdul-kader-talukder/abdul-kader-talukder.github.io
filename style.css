@@ -89,7 +89,17 @@ body::before {
   font-weight: 900; letter-spacing: .12em; text-transform: uppercase;
 }
 .panel h3 { margin-top: 2.5rem; font-weight: 700; }
-.panel .profile { display: block; max-width: 420px; width: 100%; margin: 0 auto 2rem; border-radius: 6px; }
+.panel .profile {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center top;
+  margin: 0 auto 2rem;
+  border-radius: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .15);
+}
 .panel p, .panel li { text-align: justify; line-height: 1.7; font-size: 1.08rem; }
 .carousel-wrap { max-width: 800px; margin: 0 auto 1.5rem; }
 

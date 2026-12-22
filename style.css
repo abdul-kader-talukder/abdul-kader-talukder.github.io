@@ -1,1 +1,97 @@
+:root { --green: #2ecc71; --dark: #1b1f23; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
+body {
+  margin: 0;
+  font-family: 'Source Sans 3', sans-serif;
+  color: #2b2f33;
+  background-image: url('images/bg.jpg'), linear-gradient(160deg, #3a3f45, #14171a);
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+}
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background: rgba(15, 18, 22, .6);
+  z-index: -1;
+}
+
+/* ---------- শুরুর বড় হিরো অংশ ---------- */
+#hero {
+  height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 0 20px;
+}
+#hero-text { transition: opacity .1s linear; }
+#hero h1 {
+  color: #fff; margin: 0 0 1.5rem;
+  font-size: clamp(2.2rem, 6vw, 5.5rem);
+  font-weight: 900; letter-spacing: .12em;
+  text-transform: uppercase; line-height: 1.1;
+}
+#hero p {
+  color: #fff; margin: 0 0 3rem;
+  font-family: 'Merriweather', serif; font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.6rem);
+}
+.arrow {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 80px; height: 80px;
+  border: 2px solid #fff; border-radius: 50%;
+  color: #fff; font-size: 2rem; text-decoration: none;
+  transition: color .25s, border-color .25s, transform .25s;
+}
+.arrow:hover { color: var(--green); border-color: var(--green); transform: translateY(4px); }
+
+/* ---------- মূল অংশ ---------- */
+#main { max-width: 1100px; margin: 0 auto; padding: 60px 0 80px; }
+
+#box-title {
+  opacity: 0;
+  width: fit-content; max-width: 92%;
+  margin: 0 auto 60px;
+  border: 4px solid #fff; padding: .9rem 2.2rem;
+  color: #fff; text-align: center;
+  font-size: clamp(1rem, 2.5vw, 2.2rem);
+  font-weight: 900; letter-spacing: .12em; text-transform: uppercase;
+}
+
+/* ---------- ট্যাব বার ---------- */
+.tabs { display: flex; align-items: stretch; background: rgba(255, 255, 255, .18); }
+.tab {
+  padding: 0 2.2rem; line-height: 80px;
+  color: #fff; text-decoration: none;
+  font-weight: 700; font-size: .95rem;
+  letter-spacing: .15em; text-transform: uppercase;
+}
+.tab:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.tab.active { background: #fff; color: var(--dark); }
+
+.tools { margin-left: auto; display: flex; align-items: center; gap: 1.4rem; padding-right: 2rem; }
+.tools a { color: #fff; font-size: 1.6rem; text-decoration: none; transition: color .2s; }
+.tools a:hover { color: var(--green); }
+.tools a.resume {
+  font-family: 'Merriweather', serif; font-weight: 700; font-size: 1.05rem;
+  border-bottom: 2px solid currentColor;
+}
+
+/* ---------- সাদা কন্টেন্ট প্যানেল ---------- */
+.panel { background: #fff; padding: 60px 5% 70px; }
+.panel h2 {
+  text-align: center; margin: 0 0 2rem;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 900; letter-spacing: .12em; text-transform: uppercase;
+}
+.panel h3 { margin-top: 2.5rem; font-weight: 700; }
+.panel .profile { display: block; max-width: 420px; width: 100%; margin: 0 auto 2rem; border-radius: 6px; }
+.panel p, .panel li { text-align: justify; line-height: 1.7; font-size: 1.08rem; }
+.carousel-wrap { max-width: 800px; margin: 0 auto 1.5rem; }
+
+@media (max-width: 768px) {
+  .tabs { flex-wrap: wrap; }
+  .tab { line-height: 56px; padding: 0 1.1rem; }
+  .tools { width: 100%; justify-content: center; padding: 10px 0; margin: 0; }
+  #hero p { margin-bottom: 2rem; }
+}

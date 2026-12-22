@@ -6,16 +6,20 @@ body {
   margin: 0;
   font-family: 'Source Sans 3', sans-serif;
   color: #2b2f33;
-  background-image: url('images/bg.jpg'), linear-gradient(160deg, #3a3f45, #14171a);
-  background-size: cover;
-  background-attachment: fixed;
-  background-position: center;
+  background: #1f2a30;
 }
 body::before {
   content: "";
-  position: fixed; inset: 0;
-  background: rgba(15, 18, 22, .6);
+  position: fixed;
+  inset: -20px;
   z-index: -1;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, .25), rgba(0, 0, 0, .25)),
+    url('images/bg.jpg'),
+    radial-gradient(ellipse at 50% 15%, #7a6657 0%, #4a4642 35%, #26333a 70%, #18222a 100%);
+  background-size: cover;
+  background-position: center;
+  filter: blur(2px);
 }
 
 /* ---------- শুরুর বড় হিরো অংশ ---------- */

@@ -92,12 +92,9 @@ body::before {
 .panel .profile {
   display: block;
   width: 100%;
-  max-width: 320px;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  object-position: center top;
+  max-width: 420px;
+  height: auto;
   margin: 0 auto 2rem;
-  border-radius: 0;
   box-shadow: 0 4px 14px rgba(0, 0, 0, .15);
 }
 .panel p, .panel li { text-align: justify; line-height: 1.7; font-size: 1.08rem; }

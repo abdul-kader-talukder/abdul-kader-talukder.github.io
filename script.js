@@ -9,6 +9,35 @@
     whatsapp:  'https://wa.me/8801352156456'   // পরে আপনার WhatsApp লিংক এখানে বসাবেন
   };
 
+  /* ====== ট্যাবের তালিকা: নতুন ট্যাব যোগ করতে এখানে একটা লাইন বাড়ান ====== */
+  var PAGES = [
+    { id: 'portfolio',  label: 'Portfolio',             href: 'index.html' },
+    { id: 'what-i-do',  label: 'What I Do',             href: 'what-i-do.html' },
+    { id: 'skills',     label: 'Core Technical Skills', href: 'core-technical-skills.html' },
+    { id: 'training',   label: 'Professional Training', href: 'professional-training.html' },
+    { id: 'education',  label: 'Education',             href: 'education.html' },
+    { id: 'software',   label: 'Software Skills',       href: 'software-skills.html' },
+    { id: 'languages',  label: 'Language Skills',       href: 'language-skills.html' },
+    { id: 'notes',      label: 'My Notes',              href: 'my-notes.html' }
+  ];
+
+  /* ====== ট্যাব বার তৈরি ====== */
+  var nav = document.getElementById('site-nav');
+  if (nav) {
+    var current = document.body.getAttribute('data-page');
+    var tabs = '';
+    PAGES.forEach(function (p) {
+      tabs += '<a class="tab' + (p.id === current ? ' active' : '') + '" href="' + p.href + '">' + p.label + '</a>';
+    });
+    nav.innerHTML =
+      '<div class="tools">' +
+        '<a class="resume" href="' + SITE.resume + '" target="_blank" rel="noopener"><i class="fa-regular fa-id-card"></i> Resume</a>' +
+        '<a href="' + SITE.linkedin + '" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>' +
+        '<a href="#site-footer" aria-label="Contact"><i class="fa-brands fa-github"></i></a>' +
+      '</div>' +
+      '<div class="tab-grid">' + tabs + '</div>';
+  }
+
   /* ====== ফুটার তৈরি ====== */
   var holder = document.getElementById('site-footer');
   if (holder) {
@@ -60,7 +89,7 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
 
-  /* ====== হিরো ফেড ও তীর বোতাম ====== */
+  /* ====== হিরো ফেড ও তীর বোতাম (শুধু হোম পেজে) ====== */
   var heroText = document.getElementById('hero-text');
   var boxTitle = document.getElementById('box-title');
   var go = document.getElementById('go');

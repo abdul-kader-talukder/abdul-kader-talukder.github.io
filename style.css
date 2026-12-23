@@ -22,7 +22,7 @@ body::before {
   filter: blur(2px);
 }
 
-/* ---------- শুরুর বড় হিরো অংশ ---------- */
+/* ---------- শুরুর বড় হিরো অংশ (শুধু হোম পেজে) ---------- */
 #hero {
   height: 100vh;
   display: flex; align-items: center; justify-content: center;
@@ -55,8 +55,10 @@ body::before {
 
 /* ---------- মূল অংশ ---------- */
 #main { max-width: 1100px; margin: 0 auto; padding: 60px 0 80px; }
+body.inner #main { padding-top: 70px; }
 
 #box-title { opacity: 0; width: fit-content; max-width: 92%; margin: 0 auto 60px; }
+body.inner #box-title { opacity: 1; }
 #box-title a {
   display: block; padding: .9rem 2.2rem;
   border: 4px solid #fff; color: #fff; text-align: center;
@@ -67,24 +69,32 @@ body::before {
 }
 #box-title a:hover { color: var(--green); border-color: var(--green); }
 
-/* ---------- ট্যাব বার ---------- */
-.tabs { display: flex; align-items: stretch; background: rgba(255, 255, 255, .18); }
-.tab {
-  padding: 0 2.2rem; line-height: 80px;
-  color: #fff; text-decoration: none;
-  font-weight: 700; font-size: .95rem;
-  letter-spacing: .15em; text-transform: uppercase;
-}
-.tab:hover { background: rgba(255, 255, 255, .12); color: #fff; }
-.tab.active { background: #fff; color: var(--dark); }
+/* ---------- ট্যাব বার (৮টি ট্যাব: ৪ কলাম × ২ সারি) ---------- */
+.tabs { background: rgba(255, 255, 255, .18); }
 
-.tools { margin-left: auto; display: flex; align-items: center; gap: 1.4rem; padding-right: 2rem; }
-.tools a { color: #fff; font-size: 1.6rem; text-decoration: none; transition: color .2s; }
+.tools {
+  display: flex; align-items: center; justify-content: flex-end;
+  gap: 1.4rem; padding: 12px 26px;
+  border-bottom: 1px solid rgba(255, 255, 255, .22);
+}
+.tools a { color: #fff; font-size: 1.4rem; text-decoration: none; transition: color .2s; }
 .tools a:hover { color: var(--green); }
 .tools a.resume {
   font-family: 'Merriweather', serif; font-weight: 700; font-size: 1.05rem;
   border-bottom: 2px solid currentColor;
 }
+
+.tab-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.tab {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 64px; padding: .5rem .8rem;
+  color: #fff; text-decoration: none;
+  font-weight: 700; font-size: .82rem;
+  letter-spacing: .12em; text-transform: uppercase;
+  transition: background .2s;
+}
+.tab:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+.tab.active { background: #fff; color: var(--dark); }
 
 /* ---------- সাদা কন্টেন্ট প্যানেল ---------- */
 .panel { background: #fff; padding: 60px 5% 70px; }
@@ -92,6 +102,7 @@ body::before {
   text-align: center; margin: 0 0 2rem;
   font-size: clamp(1.8rem, 4vw, 3rem);
   font-weight: 900; letter-spacing: .12em; text-transform: uppercase;
+  scroll-margin-top: 20px;
 }
 .panel h3 { margin-top: 2.5rem; font-weight: 700; }
 .panel .profile {
@@ -103,14 +114,42 @@ body::before {
   box-shadow: 0 4px 14px rgba(0, 0, 0, .15);
 }
 .panel p, .panel li { text-align: justify; line-height: 1.7; font-size: 1.08rem; }
-.carousel-wrap { max-width: 800px; margin: 0 auto 1.5rem; }
+.panel .lead { text-align: center; color: #555; max-width: 720px; margin: 0 auto 1rem; }
 
-@media (max-width: 768px) {
-  .tabs { flex-wrap: wrap; }
-  .tab { line-height: 56px; padding: 0 1.1rem; }
-  .tools { width: 100%; justify-content: center; padding: 10px 0; margin: 0; }
-  #hero p { margin-bottom: 2rem; }
+/* কার্ড (What I Do, Skills, Software, Languages, Notes) */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 2rem; }
+.card {
+  border: 1px solid #e3e6e8; border-top: 4px solid var(--green); border-radius: 6px;
+  padding: 1.4rem 1.5rem 1.2rem; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
 }
+.card h3 { margin: 0 0 .8rem; font-size: 1.1rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; }
+.card p, .card li { text-align: left; font-size: 1rem; line-height: 1.6; }
+.card p { margin: 0; }
+.card ul { margin: 0; padding-left: 1.1rem; }
+.card li { margin-bottom: .35rem; }
+.card a { color: #1b8f4e; font-weight: 700; text-decoration: none; }
+.card a:hover { color: var(--green); text-decoration: underline; }
+
+/* তালিকা (Training, Education) */
+.items { list-style: none; padding: 0; margin: 2rem 0 0; }
+.items li {
+  margin-bottom: 1rem; padding: 1rem 1.2rem;
+  border-left: 4px solid var(--green); background: #f8f9fa; text-align: left;
+}
+.items b { display: block; font-size: 1.1rem; }
+.items span { color: #6b747b; }
+.items .badge-ongoing {
+  color: #fff;
+  display: inline-block; margin-left: .6rem; padding: .1rem .7rem; border-radius: 20px;
+  background: var(--green); color: #fff; font-size: .75rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; vertical-align: middle;
+}
+
+/* Career Episodes (হোম পেজ) */
+.episode h3 { margin: 3rem 0 .5rem; }
+.episode p { margin: 0 0 1rem; }
+.pdf-embed { display: block; width: 100%; height: 600px; border: 1px solid #e3e6e8; }
+
 /* ---------- ফুটার ---------- */
 .site-footer { background: #f5f5f5; display: grid; grid-template-columns: repeat(4, 1fr); }
 .fcol { padding: 70px 28px 80px; border-left: 1px solid #e4e4e4; }
@@ -162,7 +201,19 @@ body::before {
 }
 .modal-close:hover { color: var(--green); }
 
-.panel h2 { scroll-margin-top: 20px; }
-
-@media (max-width: 900px) { .site-footer { grid-template-columns: repeat(2, 1fr); } .fcol:nth-child(3) { border-left: 0; } }
-@media (max-width: 520px) { .site-footer { grid-template-columns: 1fr; } .fcol { border-left: 0; border-top: 1px solid #e4e4e4; padding: 40px 28px; } .fcol:first-child { border-top: 0; } }
+/* ---------- ছোট স্ক্রিন ---------- */
+@media (max-width: 900px) {
+  .site-footer { grid-template-columns: repeat(2, 1fr); }
+  .fcol:nth-child(3) { border-left: 0; }
+}
+@media (max-width: 768px) {
+  .tab-grid { grid-template-columns: repeat(2, 1fr); }
+  .tools { justify-content: center; }
+  #hero p { margin-bottom: 2rem; }
+  .pdf-embed { height: 420px; }
+}
+@media (max-width: 520px) {
+  .site-footer { grid-template-columns: 1fr; }
+  .fcol { border-left: 0; border-top: 1px solid #e4e4e4; padding: 40px 28px; }
+  .fcol:first-child { border-top: 0; }
+}

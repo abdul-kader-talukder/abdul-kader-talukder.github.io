@@ -11,7 +11,7 @@
 
   /* ====== ট্যাবের তালিকা: নতুন ট্যাব যোগ করতে এখানে একটা লাইন বাড়ান ====== */
   var PAGES = [
-    { id: 'portfolio',  label: 'Portfolio',             href: 'index.html' },
+    { id: 'portfolio',  label: 'Portfolio',             href: './' },
     { id: 'what-i-do',  label: 'What I Do',             href: 'what-i-do.html' },
     { id: 'skills',     label: 'Core Technical Skills', href: 'core-technical-skills.html' },
     { id: 'training',   label: 'Professional Training', href: 'professional-training.html' },
@@ -51,7 +51,7 @@
         '<a class="flink" href="mailto:' + SITE.email + '">' + SITE.email + '</a></div>' +
       '<div class="fcol"><h4>Social</h4><div class="social">' +
         '<a href="' + SITE.linkedin + '" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>' +
-        '<a href="index.html#about" aria-label="About Me"><i class="fa-brands fa-github"></i></a>' +
+        '<a href="./#about" aria-label="About Me"><i class="fa-brands fa-github"></i></a>' +
         '<a href="#" id="wa-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>' +
       '</div></div>';
   }

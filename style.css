@@ -145,10 +145,69 @@ body.inner #box-title { opacity: 1; }
   letter-spacing: .08em; text-transform: uppercase; vertical-align: middle;
 }
 
-/* Career Episodes (হোম পেজ) */
-.episode h3 { margin: 3rem 0 .5rem; }
-.episode p { margin: 0 0 1rem; }
-.pdf-embed { display: block; width: 100%; height: 600px; border: 1px solid #e3e6e8; }
+/* ---------- Career Episodes (হোম পেজ) ---------- */
+.episodes { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 2.5rem; border-top: 1px solid #e6e8ea; }
+.episode { padding: 2.5rem 2rem 3rem; border-bottom: 1px solid #e6e8ea; }
+.episode:nth-child(odd) { border-right: 1px solid #e6e8ea; }
+.episode:last-child { border-bottom: 0; }
+/* বেজোড় সংখ্যক হলে শেষটি পুরো সারি জুড়ে মাঝখানে বসবে */
+.episode:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 560px; border-right: 0; }
+.episode h3 {
+  margin: 0 0 1.6rem; text-align: center; line-height: 1.3;
+  font-size: clamp(1.2rem, 2.2vw, 1.8rem); font-weight: 900;
+  letter-spacing: .1em; text-transform: uppercase;
+}
+.episode p { margin: 1.6rem 0; }
+.episode-btn {
+  display: block; margin: 0 auto; padding: .9rem 1.6rem;
+  border: 3px solid var(--dark); background: none; color: var(--dark);
+  font: inherit; font-weight: 900; font-size: .85rem;
+  letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.episode-btn:hover { color: var(--green); border-color: var(--green); }
+
+/* ছবির স্লাইডার */
+.slider-viewport { overflow: hidden; }
+.slider-track { display: flex; transition: transform .6s ease; }
+.slide {
+  flex: 0 0 100%; aspect-ratio: 4 / 3; overflow: hidden;
+  border: 3px solid transparent; background: #f3f5f6;
+  cursor: zoom-in; transition: border-color .25s;
+}
+.slide:hover { border-color: var(--green); }
+.slide img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .4s ease; }
+.slide:hover img { transform: scale(1.1); }
+.slider-bar { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-top: 1rem; }
+.slider-caption {
+  flex: 1; text-align: center; min-height: 1.4em;
+  font-size: .9rem; font-weight: 900; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--dark);
+}
+.slider-btn {
+  width: 44px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #4b545b; transition: color .2s, transform .2s;
+}
+.slider-btn:hover { color: var(--green); }
+.slider-btn.prev:hover { transform: translateX(-3px); }
+.slider-btn.next:hover { transform: translateX(3px); }
+
+/* বড় ছবি (লাইটবক্স) ও PDF ভিউয়ার */
+.lightbox, .pdf-view {
+  position: fixed; inset: 0; z-index: 1100; display: none; padding: 20px;
+  background: rgba(10, 14, 18, .96);
+}
+.lightbox.open { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.pdf-view.open { display: block; padding-top: 56px; }
+.lb-img { max-width: 92vw; max-height: 78vh; object-fit: contain; box-shadow: 0 0 0 3px var(--green); background: #f3f5f6; }
+.lb-caption { margin-top: 1rem; color: #fff; text-align: center; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.lb-btn { position: absolute; background: none; border: 0; padding: 14px; cursor: pointer; color: #fff; transition: color .2s; }
+.lb-btn:hover { color: var(--green); }
+.lb-close { top: 8px; right: 16px; font-size: 2.4rem; line-height: 1; }
+.lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+.pdf-frame, .pdf-frame embed { display: block; width: 100%; height: 100%; max-width: 1000px; margin: 0 auto; background: #fff; }
 
 /* ---------- ফুটার ---------- */
 .site-footer { background: #f5f5f5; display: grid; grid-template-columns: repeat(4, 1fr); }
@@ -210,7 +269,9 @@ body.inner #box-title { opacity: 1; }
   .tab-grid { grid-template-columns: repeat(2, 1fr); }
   .tools { justify-content: center; }
   #hero p { margin-bottom: 2rem; }
-  .pdf-embed { height: 420px; }
+  .episodes { grid-template-columns: 1fr; }
+  .episode, .episode:nth-child(odd) { border-right: 0; padding: 2rem 0 2.5rem; }
+  .episode:last-child:nth-child(odd) { max-width: none; }
 }
 @media (max-width: 520px) {
   .site-footer { grid-template-columns: 1fr; }

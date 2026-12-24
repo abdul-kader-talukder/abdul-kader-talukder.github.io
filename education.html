@@ -10,13 +10,13 @@
   <link href="style.css?v=8" rel="stylesheet">
   <style>
     .items.edu li { display: block; }
-    .items.edu .row { display: flex; align-items: center; gap: 1.2rem; }
+    .items.edu .edu-row { display: flex; align-items: center; gap: 1.2rem; }
     .items .logo { flex: 0 0 auto; width: 110px; height: 64px; object-fit: contain; background: #fff; border: 1px solid #e6e8ea; border-radius: 6px; padding: 6px; }
     .items .info { flex: 1 1 auto; min-width: 0; }
     .items .cert { display: block; width: fit-content; max-width: 100%; margin: 1.2rem auto .2rem; border: 1px solid #dcdfe1; background: #fff; padding: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: border-color .2s; }
     .items .cert:hover { border-color: var(--green); }
     .items .cert img { display: block; width: 100%; max-width: 520px; height: auto; }
-    @media (max-width: 520px) { .items .logo { width: 72px; height: 48px; } .items.edu .row { gap: .8rem; } }
+    @media (max-width: 520px) { .items .logo { width: 72px; height: 48px; } .items.edu .edu-row { gap: .8rem; } }
   </style>
 </head>
 <body class="inner" data-page="education">
@@ -30,7 +30,7 @@
 
     <ul class="items edu">
       <li style="display:block;">
-        <div class="row" style="display:flex;align-items:center;gap:1.2rem;">
+        <div class="edu-row" style="display:flex;align-items:center;gap:1.2rem;">
           <img class="logo" style="flex:0 0 auto;width:110px;height:64px;object-fit:contain;background:#fff;border:1px solid #e6e8ea;border-radius:6px;padding:6px;" src="images/abp.png" alt="Academy of Business Professionals logo">
           <div class="info" style="flex:1 1 auto;min-width:0;">
             <b>Postgraduate Diploma in Project Management</b>
@@ -43,7 +43,7 @@
         </a>
       </li>
       <li style="display:block;">
-        <div class="row" style="display:flex;align-items:center;gap:1.2rem;">
+        <div class="edu-row" style="display:flex;align-items:center;gap:1.2rem;">
           <img class="logo" style="flex:0 0 auto;width:110px;height:64px;object-fit:contain;background:#fff;border:1px solid #e6e8ea;border-radius:6px;padding:6px;" src="images/puc.png" alt="Premier University logo">
           <div class="info" style="flex:1 1 auto;min-width:0;">
             <b>B.Sc. in Electrical &amp; Electronics Engineering (EEE)</b>

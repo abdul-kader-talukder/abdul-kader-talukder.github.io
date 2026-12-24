@@ -278,3 +278,10 @@ body.inner #box-title { opacity: 1; }
   .fcol { border-left: 0; border-top: 1px solid #e4e4e4; padding: 40px 28px; }
   .fcol:first-child { border-top: 0; }
 }
+.items li { display: flex; align-items: center; gap: 1.2rem; }
+.items .logo {
+  flex: 0 0 auto; width: 110px; height: 64px; object-fit: contain;
+  background: #fff; border: 1px solid #e6e8ea; border-radius: 6px; padding: 6px;
+}
+.items .info { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 520px) { .items .logo { width: 72px; height: 48px; } .items li { gap: .8rem; } }

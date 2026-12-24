@@ -6,7 +6,7 @@
     phoneTel:  '+8801352156456',
     email:     'abdulsmailctg@gmail.com',
     linkedin:  'https://www.linkedin.com/in/engrabdulkadertalukder/',
-    whatsapp:  'https://wa.me/8801352156456'   // পরে আপনার WhatsApp লিংক এখানে বসাবেন
+    whatsapp:  'https://wa.me/8801677208967'   // পরে আপনার WhatsApp লিংক এখানে বসাবেন
   };
 
   /* ====== ট্যাবের তালিকা: নতুন ট্যাব যোগ করতে এখানে একটা লাইন বাড়ান ====== */

@@ -40,12 +40,6 @@
 
   /* ====== ফুটার তৈরি ====== */
   var holder = document.getElementById('site-footer');
-    /* ইমেইলে ক্লিক: কম্পিউটারে Gmail কম্পোজ পেজ, মোবাইলে মেইল অ্যাপ */
-  var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  var mailHref = isMobile
-    ? 'mailto:' + SITE.email
-    : 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(SITE.email) + '&su=' + encodeURIComponent('Inquiry from your portfolio');
-  var mailAttr = isMobile ? '' : ' target="_blank" rel="noopener"';
   if (holder) {
     holder.className = 'site-footer';
     holder.innerHTML =
@@ -54,7 +48,7 @@
       '<div class="fcol"><h4>Phone</h4>' +
         '<a class="flink" href="tel:' + SITE.phoneTel + '">' + SITE.phoneShow + '</a></div>' +
       '<div class="fcol"><h4>Email</h4>' +
-        '<a class="flink" href="' + mailHref + '"' + mailAttr + '>' + SITE.email + '</a></div>' +
+        '<a class="flink" id="mail-btn" href="mailto:' + SITE.email + '">' + SITE.email + '</a></div>' +
       '<div class="fcol"><h4>Social</h4><div class="social">' +
         '<a href="' + SITE.linkedin + '" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>' +
         '<a href="./#about" aria-label="About Me"><i class="fa-brands fa-github"></i></a>' +
@@ -94,6 +88,65 @@
     else if (e.target === modal || e.target.closest('.modal-close')) { closeModal(); }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+  /* ====== ইমেইল মেনু: Gmail / Outlook / ডিফল্ট মেইল অ্যাপ / ঠিকানা কপি ====== */
+  var mailStyle = document.createElement('style');
+  mailStyle.textContent =
+    '.mail-addr{margin:0 0 1.2rem;font-weight:700;word-break:break-all;color:#2b2f33}' +
+    '.mail-opts{display:flex;flex-direction:column;gap:.6rem}' +
+    '.mail-opts a,.mail-opts button{display:flex;align-items:center;justify-content:center;gap:.6rem;' +
+      'padding:.7rem 1rem;border:2px solid #dcdfe1;border-radius:30px;background:#fff;color:#2b2f33;' +
+      'font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:color .2s,border-color .2s}' +
+    '.mail-opts a:hover,.mail-opts button:hover{color:#2ecc71;border-color:#2ecc71}';
+  document.head.appendChild(mailStyle);
+
+  var mailModal = document.createElement('div');
+  mailModal.className = 'modal';
+  var mTo = encodeURIComponent(SITE.email);
+  var mSub = encodeURIComponent('Inquiry from your portfolio');
+  mailModal.innerHTML =
+    '<div class="modal-box">' +
+      '<button class="modal-close" aria-label="Close">&times;</button>' +
+      '<h3>Send an Email</h3>' +
+      '<p class="mail-addr">' + SITE.email + '</p>' +
+      '<div class="mail-opts">' +
+        '<a href="https://mail.google.com/mail/?view=cm&fs=1&to=' + mTo + '&su=' + mSub + '" target="_blank" rel="noopener"><i class="fa-brands fa-google"></i> Gmail</a>' +
+        '<a href="https://outlook.live.com/mail/0/deeplink/compose?to=' + mTo + '&subject=' + mSub + '" target="_blank" rel="noopener"><i class="fa-brands fa-microsoft"></i> Outlook</a>' +
+        '<a href="mailto:' + SITE.email + '?subject=' + mSub + '"><i class="fa-regular fa-envelope"></i> Default mail app</a>' +
+        '<button type="button" id="mail-copy"><i class="fa-regular fa-copy"></i> <span>Copy address</span></button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(mailModal);
+
+  function openMail() { mailModal.classList.add('open'); }
+  function closeMail() { mailModal.classList.remove('open'); }
+  function copyMail(btn) {
+    var label = btn.querySelector('span');
+    function done() {
+      label.textContent = 'Copied!';
+      setTimeout(function () { label.textContent = 'Copy address'; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SITE.email).then(done, function () { fallbackCopy(); });
+    } else { fallbackCopy(); }
+    function fallbackCopy() {
+      var t = document.createElement('textarea');
+      t.value = SITE.email; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch (err) {}
+      document.body.removeChild(t);
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#mail-btn')) { e.preventDefault(); openMail(); }
+  });
+  mailModal.addEventListener('click', function (e) {
+    var copy = e.target.closest('#mail-copy');
+    if (copy) { copyMail(copy); return; }
+    if (e.target === mailModal || e.target.closest('.modal-close') || e.target.closest('.mail-opts a')) closeMail();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMail(); });
 
   /* ====== Career Episode: ছবির স্লাইডার, বড় ছবি, PDF ভিউয়ার ====== */
   var ICON_L = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>';

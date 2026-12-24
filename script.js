@@ -40,6 +40,12 @@
 
   /* ====== ফুটার তৈরি ====== */
   var holder = document.getElementById('site-footer');
+    /* ইমেইলে ক্লিক: কম্পিউটারে Gmail কম্পোজ পেজ, মোবাইলে মেইল অ্যাপ */
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var mailHref = isMobile
+    ? 'mailto:' + SITE.email
+    : 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(SITE.email) + '&su=' + encodeURIComponent('Inquiry from your portfolio');
+  var mailAttr = isMobile ? '' : ' target="_blank" rel="noopener"';
   if (holder) {
     holder.className = 'site-footer';
     holder.innerHTML =
@@ -48,7 +54,7 @@
       '<div class="fcol"><h4>Phone</h4>' +
         '<a class="flink" href="tel:' + SITE.phoneTel + '">' + SITE.phoneShow + '</a></div>' +
       '<div class="fcol"><h4>Email</h4>' +
-        '<a class="flink" href="mailto:' + SITE.email + '">' + SITE.email + '</a></div>' +
+        '<a class="flink" href="' + mailHref + '"' + mailAttr + '>' + SITE.email + '</a></div>' +
       '<div class="fcol"><h4>Social</h4><div class="social">' +
         '<a href="' + SITE.linkedin + '" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>' +
         '<a href="./#about" aria-label="About Me"><i class="fa-brands fa-github"></i></a>' +

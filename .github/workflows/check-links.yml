@@ -1,0 +1,33 @@
+# প্রতিবার push করলে HTML পেজের ছবি, PDF ও লিংক ফাইল আছে কি না দেখে।
+# না পেলে Actions পেজে হলুদ সতর্কতা দেখায় (সাইট বন্ধ করে না)।
+name: Check missing files
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Look for missing local files
+        run: |
+          python3 - <<'PY'
+          import re, os, glob
+          missing = 0
+          for page in sorted(glob.glob('*.html')):
+              html = open(page, encoding='utf-8').read()
+              for url in re.findall(r'(?:src|href)\s*=\s*["\']([^"\']+)["\']', html):
+                  if re.match(r'^(https?:|//|mailto:|tel:|#|data:|javascript:)', url):
+                      continue
+                  path = url.split('#')[0].split('?')[0]
+                  if path in ('', './', '/'):
+                      path = 'index.html'
+                  if not os.path.exists(path):
+                      missing += 1
+                      print(f"::warning file={page}::Missing file: {path}")
+          print(f"Done. {missing} missing reference(s).")
+          PY

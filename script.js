@@ -9,6 +9,121 @@
     whatsapp:  'https://wa.me/8801677208967'   // পরে আপনার WhatsApp লিংক এখানে বসাবেন
   };
 
+
+  /* ====== data.js থেকে তালিকা আঁকা (Career Episodes, Training, Education, Credentials, Software, Languages, Notes) ====== */
+  var DATA = window.SITE_DATA || {};
+  function mk(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  /* Career Episodes */
+  var epRoot = document.querySelector('.episodes');
+  if (epRoot && DATA.episodes && DATA.episodes.length) {
+    epRoot.innerHTML = '';
+    DATA.episodes.forEach(function (e, i) {
+      var sec = mk('section', 'episode');
+      sec.appendChild(mk('h3', '', 'Career Episode ' + (i + 1) + ': ' + e.title));
+      var slider = mk('div', 'slider');
+      (e.images || []).forEach(function (im) {
+        var slide = mk('div', 'slide'), img = document.createElement('img');
+        img.src = im.src; img.alt = im.caption || '';
+        slide.appendChild(img); slider.appendChild(slide);
+      });
+      sec.appendChild(slider);
+      var p = mk('p'); p.appendChild(mk('b', '', 'Summary:')); p.appendChild(document.createTextNode(' ' + e.summary));
+      sec.appendChild(p);
+      if (e.pdf) {
+        var btn = mk('button', 'episode-btn', 'The full episode can be viewed here');
+        btn.type = 'button'; btn.setAttribute('data-pdf', e.pdf);
+        sec.appendChild(btn);
+      }
+      epRoot.appendChild(sec);
+    });
+  }
+
+  /* Professional Training */
+  var trRoot = document.getElementById('training-list');
+  if (trRoot && DATA.training) {
+    DATA.training.forEach(function (t) {
+      var li = mk('li');
+      if (t.logo) { var im = mk('img', 'logo'); im.src = t.logo; im.alt = t.place + ' logo'; li.appendChild(im); }
+      var info = mk('div', 'info'), b = mk('b', '', t.title);
+      if (t.status) { b.appendChild(document.createTextNode(' ')); b.appendChild(mk('span', 'badge-ongoing', t.status)); }
+      info.appendChild(b); info.appendChild(mk('span', '', t.place));
+      li.appendChild(info); trRoot.appendChild(li);
+    });
+  }
+
+  /* Education ও Credentials: logo + নাম + সার্টিফিকেটের ছবি (Bootstrap-এর .row সংঘর্ষ এড়াতে inline style) */
+  function renderCertList(root, list, logoH) {
+    if (!root || !list) return;
+    list.forEach(function (t) {
+      var li = mk('li'); li.style.display = 'block';
+      var row = mk('div', 'edu-row'); row.style.cssText = 'display:flex;align-items:center;gap:1.2rem;';
+      if (t.logo) {
+        var im = mk('img', 'logo'); im.src = t.logo; im.alt = t.place + ' logo';
+        im.style.cssText = 'flex:0 0 auto;width:110px;height:' + logoH + 'px;object-fit:contain;background:#fff;border:1px solid #e6e8ea;border-radius:6px;padding:6px;';
+        row.appendChild(im);
+      }
+      var info = mk('div', 'info'); info.style.cssText = 'flex:1 1 auto;min-width:0;';
+      info.appendChild(mk('b', '', t.title)); info.appendChild(mk('span', '', t.place));
+      row.appendChild(info); li.appendChild(row);
+      if (t.certificate) {
+        var a = mk('a', 'cert'); a.href = t.certificate; a.target = '_blank'; a.rel = 'noopener';
+        a.style.cssText = 'display:block;width:fit-content;max-width:100%;margin:1.2rem auto .2rem;border:1px solid #dcdfe1;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.08);';
+        var ci = document.createElement('img'); ci.src = t.certificate; ci.alt = t.title;
+        ci.style.cssText = 'display:block;width:100%;max-width:520px;height:auto;';
+        ci.onerror = function () { a.style.display = 'none'; };
+        a.appendChild(ci); li.appendChild(a);
+      }
+      root.appendChild(li);
+    });
+  }
+  renderCertList(document.getElementById('education-list'), DATA.education, 64);
+  renderCertList(document.getElementById('credentials-list'), DATA.credentials, 72);
+
+  /* Software Skills */
+  var swRoot = document.getElementById('software-list');
+  if (swRoot && DATA.software) {
+    DATA.software.forEach(function (g) {
+      var card = mk('div', 'card'); card.appendChild(mk('h3', '', g.title));
+      var ul = mk('ul');
+      (g.items || []).forEach(function (x) { ul.appendChild(mk('li', '', x)); });
+      card.appendChild(ul); swRoot.appendChild(card);
+    });
+  }
+
+  /* Language Skills */
+  var lgRoot = document.getElementById('language-list');
+  if (lgRoot && DATA.languages) {
+    DATA.languages.forEach(function (l) {
+      var card = mk('div', 'card'); card.appendChild(mk('h3', '', l.title)); card.appendChild(mk('p', '', l.text));
+      lgRoot.appendChild(card);
+    });
+  }
+
+  /* My Notes */
+  var ntRoot = document.getElementById('notes-list');
+  if (ntRoot && DATA.notes) {
+    if (!DATA.notes.length) {
+      ntRoot.className = '';
+      ntRoot.appendChild(mk('p', 'lead', 'Notes will be added soon.'));
+    }
+    DATA.notes.forEach(function (n) {
+      var card = mk('div', 'card'); card.appendChild(mk('h3', '', n.title));
+      if (n.text) card.appendChild(mk('p', '', n.text));
+      if (n.pdf) {
+        var p = mk('p'), a = mk('a', '', 'Open note \u2192');
+        a.href = n.pdf; a.target = '_blank'; a.rel = 'noopener';
+        p.appendChild(a); card.appendChild(p);
+      }
+      ntRoot.appendChild(card);
+    });
+  }
+
   /* ====== ট্যাবের তালিকা: নতুন ট্যাব যোগ করতে এখানে একটা লাইন বাড়ান ====== */
   var PAGES = [
     { id: 'portfolio',  label: 'Portfolio',             href: './' },

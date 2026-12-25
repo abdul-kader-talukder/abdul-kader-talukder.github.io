@@ -18,6 +18,7 @@
     { id: 'education',  label: 'Education',             href: 'education.html' },
     { id: 'software',   label: 'Software Skills',       href: 'software-skills.html' },
     { id: 'languages',  label: 'Language Skills',       href: 'language-skills.html' },
+    { id: 'credentials', label: 'Credentials &amp; Assessments', href: 'credentials.html' },
     { id: 'notes',      label: 'My Notes',              href: 'my-notes.html' }
   ];
 
@@ -37,6 +38,14 @@
       '</div>' +
       '<div class="tab-grid">' + tabs + '</div>';
   }
+
+
+  /* ====== ৯টি ট্যাবের জন্য ৩ কলাম লেআউট ====== */
+  var tabStyle = document.createElement('style');
+  tabStyle.textContent =
+    '.tab-grid{grid-template-columns:repeat(3,1fr)}' +
+    '@media (max-width:768px){.tab-grid{grid-template-columns:repeat(2,1fr)}.tab-grid .tab:last-child{grid-column:1/-1}}';
+  document.head.appendChild(tabStyle);
 
   /* ====== ফুটার তৈরি ====== */
   var holder = document.getElementById('site-footer');

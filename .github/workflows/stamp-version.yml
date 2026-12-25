@@ -1,0 +1,38 @@
+# প্রতিবার push করলে style.css, script.js ও data.js-এর ?v= সংখ্যা নিজে থেকে বদলে দেয়।
+# ফাইলের বিষয়বস্তু না বদলালে সংখ্যাও বদলায় না, তাই অকারণে cache নষ্ট হয় না।
+name: Auto cache version
+
+on:
+  push:
+    branches: [main]
+    paths: ['style.css', 'script.js', 'data.js', '*.html']
+
+permissions:
+  contents: write
+
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stamp ?v= from file hash
+        run: |
+          css=$(md5sum style.css | cut -c1-8)
+          js=$(md5sum script.js | cut -c1-8)
+          dt=$(md5sum data.js | cut -c1-8)
+          for f in *.html; do
+            sed -i -E "s#(style\.css\?v=)[A-Za-z0-9._-]*#\1${css}#g; s#(script\.js\?v=)[A-Za-z0-9._-]*#\1${js}#g; s#(data\.js\?v=)[A-Za-z0-9._-]*#\1${dt}#g" "$f"
+          done
+          echo "style.css -> v=$css, script.js -> v=$js, data.js -> v=$dt"
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then
+            echo "No version change."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Auto-update cache version"
+            git push
+          fi

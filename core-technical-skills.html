@@ -11,6 +11,8 @@
   <style>
     .panel .sub-title { margin: 3.5rem 0 .4rem; text-align: center; font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
     .panel .sub-lead { text-align: center; color: #6b747b; margin: 0 auto 0; max-width: 720px; }
+    .cards.cols2 { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 700px) { .cards.cols2 { grid-template-columns: 1fr; } }
     .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
     .chip { display: inline-block; padding: .22rem .7rem; border: 1px solid #dcdfe1; border-radius: 20px; background: #f8f9fa; color: #2b2f33; font-size: .9rem; line-height: 1.5; }
   </style>
@@ -31,7 +33,8 @@
           <li>Yokogawa PCS, SIS &amp; SCADA Support (STARDOM, ProSafe-RS, FAST/TOOLS)</li>
           <li>Allen-Bradley &amp; Siemens PLC/HMI (ControlLogix, CompactLogix, PanelView Plus 700/1000, S7-1200, TIA Portal)</li>
           <li>IEC 61131-3 Ladder Logic and Function Block Diagram</li>
-          <li>PID Controllers, Process Control Loops and Interlock Systems</li>
+          <li>PID Controllers and Process Control Loops</li>
+          <li>Alarm, Interlock and Permissive Systems</li>
           <li>VFD/Drive Systems, HMI/SCADA Configuration and Troubleshooting</li>
         </ul>
       </div>
@@ -58,6 +61,7 @@
         <ul>
           <li>LT Switchgear, Transformers, MCCs, Power Distribution</li>
           <li>Online UPS, VFDs, Motors, Generators</li>
+          <li>AC Motor Control and Drive Systems</li>
           <li>Process and Instrument Air Compressors, H₂ Generators</li>
           <li>Electrical Inspection, Testing, Fault Diagnosis and Troubleshooting</li>
           <li>Electrical Safety and Equipment Reliability</li>
@@ -81,11 +85,13 @@
         </ul>
       </div>
       <div class="card">
-        <h3>Engineering Documentation</h3>
+        <h3>Documentation &amp; Standards</h3>
         <ul>
-          <li>P&amp;ID, PFD, Hook-Up and Loop Drawings</li>
+          <li>P&amp;ID, PFD, BOM, Hook-Up and Loop Drawings</li>
           <li>I/O Lists and Cause &amp; Effect Charts</li>
           <li>SOPs and Technical Documentation</li>
+          <li>Standards: IEC, ISO and IEEE</li>
+          <li>Working Knowledge of UL, NEC, NFPA and API Codes</li>
         </ul>
       </div>
       <div class="card">
@@ -113,30 +119,22 @@
     <p class="sub-lead">Equipment and systems handled across the refinery plant, grouped by discipline.</p>
 
     <h3 class="sub-title" style="font-size:1.1rem; margin-top:2.5rem;">Electrical Equipment</h3>
-    <div class="cards">
+    <div class="cards cols2">
       <div class="card">
         <h3>Power Distribution &amp; Protection</h3>
-        <div class="chips"><span class="chip">LT Substation</span><span class="chip">Transformer</span><span class="chip">VCB</span><span class="chip">ACB</span><span class="chip">MCCB, MCB</span><span class="chip">Distribution Board (DB)</span><span class="chip">Bus Bar</span><span class="chip">Isolator</span><span class="chip">CT &amp; PT</span><span class="chip">DOF</span><span class="chip">PFI</span><span class="chip">Lightning Arrester</span><span class="chip">Energy Meter</span><span class="chip">Grounding &amp; Earthing</span></div>
+        <div class="chips"><span class="chip">LT Substation</span><span class="chip">Transformer</span><span class="chip">VCB</span><span class="chip">ACB</span><span class="chip">MCCB, MCB</span><span class="chip">Distribution Board (DB)</span><span class="chip">Bus Bar</span><span class="chip">Isolator</span><span class="chip">CT &amp; PT</span><span class="chip">DOF</span><span class="chip">PFI</span><span class="chip">Lightning Arrester</span><span class="chip">Grounding &amp; Earthing</span><span class="chip">BBT</span></div>
       </div>
       <div class="card">
         <h3>Generation &amp; Backup Power</h3>
-        <div class="chips"><span class="chip">Generator</span><span class="chip">AVR</span><span class="chip">Online UPS</span><span class="chip">Battery</span><span class="chip">Solar Panel</span><span class="chip">Dynamo</span></div>
+        <div class="chips"><span class="chip">Generator</span><span class="chip">AVR</span><span class="chip">Online UPS</span><span class="chip">Battery</span><span class="chip">Solar Panel</span></div>
       </div>
       <div class="card">
         <h3>Motors, Drives &amp; Control Gear</h3>
-        <div class="chips"><span class="chip">Motor</span><span class="chip">Motor Controlling</span><span class="chip">VFD</span><span class="chip">MCC</span><span class="chip">Self Starter</span><span class="chip">Magnetic Contactor</span><span class="chip">Relay</span><span class="chip">Timer</span></div>
+        <div class="chips"><span class="chip">Motor</span><span class="chip">Motor Controlling</span><span class="chip">VFD</span><span class="chip">MCC</span><span class="chip">Magnetic Contactor</span><span class="chip">Relay</span><span class="chip">Timer</span></div>
       </div>
       <div class="card">
         <h3>Rotating &amp; Utility Equipment</h3>
         <div class="chips"><span class="chip">Pump</span><span class="chip">Process Compressor</span><span class="chip">Instrument Air Compressor</span><span class="chip">Desiccant Dryer</span><span class="chip">Refrigerant Dryer</span><span class="chip">H₂ Generator</span><span class="chip">Boiler</span><span class="chip">Flare</span><span class="chip">Fire Fighting System</span><span class="chip">Cathodic Protection System</span><span class="chip">VCS</span></div>
-      </div>
-      <div class="card">
-        <h3>Safety, Lighting &amp; Security</h3>
-        <div class="chips"><span class="chip">CCTV Camera</span><span class="chip">Plant Safety</span></div>
-      </div>
-      <div class="card">
-        <h3>Maintenance Support</h3>
-        <div class="chips"><span class="chip">Tools</span><span class="chip">Welding</span><span class="chip">Lubricant</span><span class="chip">Greazer</span><span class="chip">BBT</span></div>
       </div>
     </div>
 
@@ -144,11 +142,11 @@
     <div class="cards">
       <div class="card">
         <h3>Control &amp; Safety Systems</h3>
-        <div class="chips"><span class="chip">DCS</span><span class="chip">PLC</span><span class="chip">SCADA</span><span class="chip">HMI</span><span class="chip">PCS</span><span class="chip">SIS</span><span class="chip">LCS Panel</span><span class="chip">Burner Management System</span><span class="chip">Tank Radar System</span><span class="chip">Flame Scanner</span></div>
+        <div class="chips"><span class="chip">PLC</span><span class="chip">SCADA</span><span class="chip">HMI</span><span class="chip">PCS</span><span class="chip">SIS</span><span class="chip">LCS Panel</span><span class="chip">TAS Panel</span><span class="chip">Marshalling Cabinet</span><span class="chip">IRP Panel</span><span class="chip">Network Panel</span><span class="chip">Burner Management System</span><span class="chip">Tank Radar System</span></div>
       </div>
       <div class="card">
         <h3>Transmitters &amp; Measurement</h3>
-        <div class="chips"><span class="chip">Temperature Transmitter</span><span class="chip">Pressure Transmitter</span><span class="chip">Differential Pressure Transmitter (PDT)</span><span class="chip">Flow Transmitter</span><span class="chip">Level Transmitter</span><span class="chip">Vibration Transmitter</span><span class="chip">Radar Level Gauge</span><span class="chip">Level Gauge (LG)</span><span class="chip">Level Indicator</span><span class="chip">Pressure Gauge (PG)</span><span class="chip">Differential PG</span><span class="chip">Temperature Indicator</span><span class="chip">Turbine Flow Meter</span><span class="chip">Flow Meter</span></div>
+        <div class="chips"><span class="chip">Temperature Transmitter</span><span class="chip">Pressure Transmitter</span><span class="chip">Differential Pressure Transmitter (PDT)</span><span class="chip">Flow Transmitter</span><span class="chip">Level Transmitter</span><span class="chip">Vibration Transmitter</span><span class="chip">Radar Level Gauge</span><span class="chip">Level Gauge (LG)</span><span class="chip">Pressure Gauge (PG)</span><span class="chip">Flow Meter</span></div>
       </div>
       <div class="card">
         <h3>Analyzers &amp; Detection</h3>
@@ -156,19 +154,15 @@
       </div>
       <div class="card">
         <h3>Valves &amp; Final Control Elements</h3>
-        <div class="chips"><span class="chip">FCV, LCV, TCV, PCV</span><span class="chip">UV Valve</span><span class="chip">Gate Valve</span><span class="chip">NRV</span><span class="chip">Butterfly Valve</span><span class="chip">Globe Valve</span><span class="chip">Solenoid Valve</span><span class="chip">Pneumatic Valve</span><span class="chip">Flowserve Digital Positioner</span><span class="chip">Pressure Regulator</span><span class="chip">Damper</span><span class="chip">Pressure Safety Valve</span><span class="chip">Pressure Relief Valve</span><span class="chip">Breather Valve</span><span class="chip">Pressure Differential Valve</span></div>
+        <div class="chips"><span class="chip">FCV, LCV, TCV, PCV</span><span class="chip">UV Valve</span><span class="chip">Gate Valve</span><span class="chip">NRV</span><span class="chip">Butterfly Valve</span><span class="chip">Globe Valve</span><span class="chip">Solenoid Valve</span><span class="chip">Pneumatic Valve</span><span class="chip">Flowserve Digital Positioner</span><span class="chip">Pressure Regulator</span><span class="chip">Damper</span><span class="chip">Pressure Safety Valve</span><span class="chip">Pressure Relief Valve</span></div>
       </div>
       <div class="card">
-        <h3>Switches &amp; Protection</h3>
-        <div class="chips"><span class="chip">Pressure Switch</span><span class="chip">Low-Low Pressure Switch</span><span class="chip">High-High Pressure Switch</span><span class="chip">Level Switch</span><span class="chip">Float Switch</span><span class="chip">High Temperature Electric Switch</span><span class="chip">Emergency Switch</span><span class="chip">PDS</span></div>
+        <h3>Switches &amp; Field Devices</h3>
+        <div class="chips"><span class="chip">Pressure Switch</span><span class="chip">Level Switch</span><span class="chip">Float Switch</span><span class="chip">Instrument Junction Box</span><span class="chip">Sounder &amp; Beacon</span></div>
       </div>
       <div class="card">
         <h3>Process &amp; Utility Equipment</h3>
-        <div class="chips"><span class="chip">Heaters</span><span class="chip">Booster Compressor</span><span class="chip">LPG Vaporizer</span><span class="chip">Blower</span><span class="chip">Lube Oil Cooler</span><span class="chip">Lube Oil Pump</span><span class="chip">Lube Oil Heater</span><span class="chip">Demister</span><span class="chip">Ignition Transformer</span><span class="chip">Solenoid Pump</span><span class="chip">Heat Tracing</span><span class="chip">Sprinkler System</span></div>
-      </div>
-      <div class="card">
-        <h3>Field Devices &amp; Signalling</h3>
-        <div class="chips"><span class="chip">Instrument Junction Box</span><span class="chip">Sounder &amp; Beacon</span><span class="chip">Signal Lamp</span><span class="chip">Sodium Light</span><span class="chip">ATEX Mounted Light</span></div>
+        <div class="chips"><span class="chip">Heaters</span><span class="chip">Booster Compressor</span><span class="chip">LPG Vaporizer</span><span class="chip">Blower</span><span class="chip">Demister</span><span class="chip">Ignition Transformer</span><span class="chip">Solenoid Pump</span><span class="chip">Heat Tracing</span><span class="chip">Sprinkler System</span></div>
       </div>
     </div>
   </main>

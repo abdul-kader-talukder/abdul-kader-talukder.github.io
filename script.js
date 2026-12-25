@@ -320,7 +320,17 @@
     else if (e.target.closest('.lb-next')) lbShow(lbIndex + 1);
   });
 
-  /* PDF ভিউয়ার (ডাউনলোড বোতাম লুকানো) */
+  /* PDF ভিউয়ার: PDF.js দিয়ে প্রতিটি পাতা ছবির (canvas) মতো আঁকে — Adobe/ডাউনলোড বোতাম আসে না, শুধু স্ক্রল করে পড়া যায় */
+  var PDFJS_URL    = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+  var PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  var pvStyle = document.createElement('style');
+  pvStyle.textContent =
+    '.pdf-frame{overflow-y:auto;overflow-x:hidden;background:#3b4045;-webkit-user-select:none;user-select:none;-webkit-overflow-scrolling:touch}' +
+    '.pdf-frame canvas{display:block;margin:0 auto 14px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.45)}' +
+    '.pdf-msg{color:#fff;text-align:center;padding:3rem 1rem;font-weight:700;letter-spacing:.08em}';
+  document.head.appendChild(pvStyle);
+
   var pv = document.createElement('div');
   pv.className = 'pdf-view';
   pv.innerHTML =
@@ -328,17 +338,61 @@
     '<div class="pdf-frame"></div>';
   document.body.appendChild(pv);
   var pvFrame = pv.querySelector('.pdf-frame');
+  pvFrame.addEventListener('contextmenu', function (e) { e.preventDefault(); });   // ডান-ক্লিক মেনু বন্ধ
+
+  var pvToken = 0, pvDoc = null;
+
+  function loadPdfJs(ok, fail) {
+    function ready() { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER; ok(); }
+    if (window.pdfjsLib) { ready(); return; }
+    var sc = document.createElement('script');
+    sc.src = PDFJS_URL; sc.onload = ready; sc.onerror = fail;
+    document.head.appendChild(sc);
+  }
+
+  function pvMessage(text) {
+    pvFrame.innerHTML = '';
+    var m = document.createElement('div');
+    m.className = 'pdf-msg'; m.textContent = text;
+    pvFrame.appendChild(m);
+    return m;
+  }
 
   function pvOpen(url) {
-    var em = document.createElement('embed');
-    em.type = 'application/pdf';
-    em.src = url + '#toolbar=0&navpanes=0';
-    pvFrame.innerHTML = '';
-    pvFrame.appendChild(em);
+    var token = ++pvToken;
+    var msg = pvMessage('Loading document\u2026');
     pv.classList.add('open');
     document.body.style.overflow = 'hidden';
+
+    loadPdfJs(function () {
+      window.pdfjsLib.getDocument(url).promise.then(function (doc) {
+        if (token !== pvToken) { doc.destroy(); return; }
+        pvDoc = doc;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var cssW = Math.min(pvFrame.clientWidth - 16, 980);
+        function renderPage(n) {
+          if (n > doc.numPages || token !== pvToken) return;
+          doc.getPage(n).then(function (page) {
+            if (token !== pvToken) return;
+            var base = page.getViewport({ scale: 1 });
+            var vp = page.getViewport({ scale: (cssW / base.width) * dpr });
+            var cv = document.createElement('canvas');
+            cv.width = vp.width; cv.height = vp.height;
+            cv.style.width = cssW + 'px';
+            cv.style.height = (vp.height / dpr) + 'px';
+            if (msg && msg.parentNode) { msg.parentNode.removeChild(msg); msg = null; }
+            pvFrame.appendChild(cv);
+            page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise.then(function () { renderPage(n + 1); });
+          });
+        }
+        renderPage(1);
+      }, function () { if (token === pvToken) pvMessage('Could not load the document.'); });
+    }, function () { if (token === pvToken) pvMessage('Could not load the document viewer. Please check your connection.'); });
   }
+
   function pvClose() {
+    pvToken++;
+    if (pvDoc) { try { pvDoc.destroy(); } catch (err) {} pvDoc = null; }
     pv.classList.remove('open');
     pvFrame.innerHTML = '';
     document.body.style.overflow = '';

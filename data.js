@@ -59,7 +59,7 @@ window.SITE_DATA = {
     { title: "Professional Electrical AutoCAD Master Course", place: "CADD CORE Training & IT Services", logo: "images/caddcore.png", status: "" },
     { title: "Networking Basics", place: "Cisco Networking Academy", logo: "images/cisco.png", status: "" },
     { title: "Complete Network Engineering Career Track (Cisco + MikroTik)", place: "Ostad", logo: "images/ostad.png", status: "" },
-    { title: "FortiGate Firewall Course", place: "CSL Networking Academy", logo: "images/csl.png", status: "Ongoing" },
+    { title: "Fortinet FortiGate Firewall (NSE 4)", place: "CSL Networking Academy", logo: "images/csl.png", status: "Ongoing" },
     { title: "30 Days Internship on Solar PV System Design", place: "Gobeshona Learning Academy", logo: "images/gobeshona.png", status: "" },
     { title: "Spoken English & Phonetics", place: "Mentors’", logo: "images/mentors.png", status: "" },
     { title: "Web Application Development with PHP", place: "BASIS Institute of Technology & Management (BITM)", logo: "images/bitm.png", status: "" },

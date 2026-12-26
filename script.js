@@ -1,7 +1,7 @@
 (function () {
   /* ====== আপনার তথ্য: শুধু এখানে বদলালেই সব পেজে বদলাবে ====== */
   var SITE = {
-    resume:    'assets/resume.pdf',
+    resume:    'assets/Abdul_Kader_Talukder_E&I_Automation_Engineer_CV.pdf',
     phoneShow: '(+880)-1352-156-456',
     phoneTel:  '+8801352156456',
     email:     'abdulsmailctg@gmail.com',

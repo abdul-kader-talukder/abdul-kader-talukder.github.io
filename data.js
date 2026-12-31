@@ -46,6 +46,16 @@ window.SITE_DATA = {
         { src: "images/ce3-3.jpg", caption: "Control circuit diagram for solenoid valve on/off" },
       ]
     },
+         {
+      title:   "Design and configuration of a secure multi-site enterprise network",
+      summary: "During the Complete Network Engineering Career Track (Cisco + MikroTik) at Ostad, I designed, configured and verified a multi-site enterprise network in Cisco Packet Tracer, built in stages across thirteen lab assignments. The network had a head office with six VLAN-based security zones, two branches (Chattogram and Khulna) and a simulated internet zone. I configured switching and EtherChannel redundancy, inter-VLAN routing, static and OSPF routing, HSRP and floating-static failover, DHCP, DNS and NAT services, and ACL-based access control. I also set up FTP, NTP and syslog management, port security, a GRE tunnel and centralized RADIUS authentication, testing each stage, including failover after switching off a core router.",
+      pdf:     "assets/career-episode-4.pdf",
+      images: [
+        { src: "images/ce4-1.jpg", caption: "Overall Enterprise Network Topology" },
+        { src: "images/ce4-2.jpg", caption: "Failover Test After Core Router Shutdown" },
+        { src: "images/ce4-3.jpg", caption: "Centralized AAA Authentication Login" }
+      ]
+    },
   ],
 
   /* ---------- ২. PROFESSIONAL TRAINING ----------
